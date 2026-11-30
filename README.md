@@ -35,6 +35,8 @@ I developed this project as part of my transition from Building Management Syste
 
 ![AWS Architecture](docs/architecture.png)
 
+The private S3 origin is located in **Asia Pacific (Sydney), `ap-southeast-2`**, as confirmed by the [S3 bucket properties and versioning screenshot](docs/screenshots/09-s3-versioning.png). CloudFront is a global service.
+
 ## Project Documentation
 
 - [Deployment and Operations Guide](docs/deployment-guide.md)
@@ -124,13 +126,13 @@ I developed this project as part of my transition from Building Management Syste
 
 ## Deployment and Security Testing
 
-| Test | Expected Result | Status |
-|------|-----------------|--------|
-| CloudFront website access | Website loads successfully | Passed |
-| HTTPS connection | Secure connection established | Passed |
-| HTTP redirection | Redirects to HTTPS | Passed |
-| Direct S3 object access | AccessDenied | Passed |
-| HTML and CSS rendering | Website displays correctly | Passed |
+| Test | Expected Result | Status | Evidence |
+|------|-----------------|--------|----------|
+| CloudFront website access | Website loads successfully | Passed | [Live website](docs/screenshots/05-live-website.png) |
+| HTTPS connection | Secure connection established | Passed (author-confirmed) | [HTTPS redirect](docs/screenshots/07-https-redirect.png) |
+| HTTP redirection | HTTP 301 redirect to HTTPS | Passed | [Redirect output](docs/screenshots/07-https-redirect.png) |
+| Direct S3 object access | AccessDenied | Passed | [S3 access test](docs/screenshots/08-s3-access-denied.png) |
+| HTML and CSS rendering | Website displays correctly | Passed | [Live website](docs/screenshots/05-live-website.png) |
 
 ## Website Update Workflow
 
@@ -142,7 +144,7 @@ The deployed website can be updated without recreating the existing AWS infrastr
 4. Create a CloudFront cache invalidation using `/*`.
 5. Verify the updated website through the CloudFront URL.
 
-S3 Versioning retains previous object versions, allowing recovery if an update introduces an issue.
+S3 Versioning retains previous object versions, allowing recovery if an update introduces an issue. The [version history](docs/screenshots/09-s3-versioning.png) and [completed cache invalidation](docs/screenshots/11-cache-invalidation.png) are documented. A rollback procedure is included in the deployment guide but has not been recorded as tested.
 
 ## Challenges and Troubleshooting
 
@@ -169,15 +171,16 @@ The project was designed to minimize unnecessary AWS resource usage.
 - Used static website hosting instead of a dedicated EC2 instance.
 - Used CloudFront caching to reduce origin requests.
 - Retained the default CloudFront domain instead of purchasing a custom domain.
-- Configured an AWS Zero Spend Budget.
+- Configured an [AWS Zero Spend Budget](docs/screenshots/10-zero-spend-budget.png) with a $1.00 monthly budget and an actual-cost alert above $0.01.
 - Avoided deploying unnecessary compute and database resources.
+
+Budget alerts are notifications, not a hard spending cap. The captured dashboard reported $0.00 in recorded spending at the time of capture; future charges may still apply.
 
 AWS usage charges may still apply depending on account eligibility, storage, requests, and data transfer.
 
 ## Repository Structure
 
 ```text
-
 aws-static-portfolio-website/
 ├── docs/
 │   ├── architecture.png
@@ -199,7 +202,6 @@ aws-static-portfolio-website/
 ├── index.html
 ├── style.css
 └── README.md
-
 ```
 
 ## Key Learnings
