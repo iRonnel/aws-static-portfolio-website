@@ -2,7 +2,7 @@
 
 **Project:** Secure Static Portfolio Website on AWS  
 **Deployment:** 30 November 2026  
-**Status:** Website deployed; security acceptance tests passed (author-confirmed); Zero Spend Budget configured (author-confirmed).
+**Status:** Website deployed; HTTP redirect and private S3 access tests documented; Zero Spend Budget configured. Navigation and external link tests are author-confirmed.
 
 [Live portfolio](https://d258c3asuokc79.cloudfront.net) · [Architecture](architecture.png) · [Evidence checklist](screenshots/README.md)
 
@@ -28,9 +28,9 @@ A visitor requests the website through CloudFront. On a cache hit, CloudFront se
 | Component | Setting |
 | --- | --- |
 | S3 bucket | `rmv-restart-b33-myportfolio` |
-| Bucket region | Asia Pacific (Sydney) — `ap-southeast-2` |
+| Bucket region | Asia Pacific (Sydney) — `ap-southeast-2` ([verified in bucket properties](screenshots/09-s3-versioning.png)) |
 | Block Public Access | On |
-| Bucket Versioning | Enabled (author-confirmed) |
+| Bucket Versioning | Enabled; previous object versions retained ([evidence](screenshots/09-s3-versioning.png)) |
 | S3 origin | Regular S3 REST endpoint, not the static website endpoint |
 | CloudFront distribution name | `RMVasquez-First-Portfolio` |
 | CloudFront domain | `d258c3asuokc79.cloudfront.net` |
@@ -44,7 +44,7 @@ A visitor requests the website through CloudFront. On a cache hit, CloudFront se
 | Restrict viewer access | No |
 | Price class | Use all edge locations |
 | Custom domain | Not configured |
-| Cost monitoring | Zero Spend Budget (author-confirmed) |
+| Cost monitoring | Zero Spend Budget; $1.00 monthly budget with actual-cost alert above $0.01 ([evidence](screenshots/10-zero-spend-budget.png)) |
 
 ## 5. Implementation procedure
 
@@ -63,7 +63,7 @@ A visitor requests the website through CloudFront. On a cache hit, CloudFront se
 4. Under Properties, enable bucket versioning if it is not already enabled. After first enabling versioning, AWS recommends waiting 15 minutes before writes or deletes.
 5. Use the regular S3 bucket origin. S3 static website hosting is not required for OAC.
 
-Evidence: [S3 permissions](screenshots/01-s3-permissions.png).
+Evidence: [S3 permissions](screenshots/01-s3-permissions.png), [uploaded objects](screenshots/06-s3-objects.png), [bucket properties and version history](screenshots/09-s3-versioning.png).
 
 ### 5.3 Configure Amazon CloudFront
 
@@ -107,8 +107,8 @@ The permission is limited to reading objects in the bucket and is scoped to a sp
 | Test | Expected result | Recorded outcome |
 | --- | --- | --- |
 | CloudFront HTTPS homepage | Website renders, including CSS | Passed; screenshot available |
-| HTTP request | Redirect to HTTPS | Passed; author-confirmed |
-| Anonymous direct S3 object URL | HTTP 403 / AccessDenied | Passed; author-confirmed |
+| HTTP request | Redirect to HTTPS | Passed; [HTTP 301 and HTTPS Location header](screenshots/07-https-redirect.png) |
+| Anonymous direct S3 object URL | HTTP 403 / AccessDenied | Passed; [AccessDenied response](screenshots/08-s3-access-denied.png) |
 | Navigation and external links | Intended destinations open | Passed; author-confirmed as part of Phase 6 |
 | Block Public Access / OAC / policy | Private origin access controls in place | Configuration screenshots available |
 
@@ -121,7 +121,7 @@ curl.exe -I http://d258c3asuokc79.cloudfront.net/
 
 Expect a successful HTTPS response (normally HTTP 200) and a redirect from HTTP (normally HTTP 301 for HEAD). For the S3 test, copy the actual Object URL for `index.html` from the S3 console and open it without authentication in an incognito browser. A 403 is expected.
 
-Evidence: [Live website](screenshots/05-live-website.png). Add separate captures of the HTTP redirect and S3 rejection when available. No command output was fabricated.
+Evidence: [Live website](screenshots/05-live-website.png), [HTTP-to-HTTPS redirect](screenshots/07-https-redirect.png), and [anonymous S3 access denied](screenshots/08-s3-access-denied.png). The recorded screenshots support the observed test results; the commands above are provided for repeatable testing.
 
 ## 7. Website maintenance and recovery
 
@@ -134,6 +134,8 @@ Evidence: [Live website](screenshots/05-live-website.png). Add separate captures
 5. After completion, hard refresh the browser and test the live site.
 6. Commit the corresponding source changes to GitHub so the repository matches the deployed site.
 
+Evidence: [Completed CloudFront invalidation for `/*`](screenshots/11-cache-invalidation.png) and [S3 object version history](screenshots/09-s3-versioning.png).
+
 ### Rollback procedure (documented, not recorded as tested)
 
 1. In S3 Objects, enable Show versions.
@@ -144,7 +146,7 @@ Evidence: [Live website](screenshots/05-live-website.png). Add separate captures
 
 ## 8. Cost management
 
-An AWS Zero Spend Budget was configured after deployment. Check its alert recipients and confirm the email subscription if required. Review billing, credits, plan eligibility and usage regularly. A budget is a notification mechanism, not a hard spending cap; costs and notifications may be delayed.
+An AWS Zero Spend Budget was configured after deployment. The [captured budget dashboard](screenshots/10-zero-spend-budget.png) shows a $1.00 monthly budget, an actual-cost alert above $0.01, and $0.00 in recorded spending at the time of capture. This is historical evidence, not a current billing balance. Check its alert recipients and confirm the email subscription if required. Review billing, credits, plan eligibility and usage regularly. A budget is a notification mechanism, not a hard spending cap; costs and notifications may be delayed.
 
 Potential charges include S3 storage (including old versions), requests, and CloudFront usage or invalidations depending on the account plan and allowances. The default CloudFront domain avoids a domain registration fee. No cost total has been independently verified.
 
@@ -180,8 +182,7 @@ The project provided practice with managed storage, CDN behavior, restricted ori
 - Optional custom domain and ACM certificate.
 - Additional monitoring and logging after reviewing cost implications.
 
-  
-## 12. Security Acceptance Test Evidence
+## 12. Deployment and Operations Evidence
 
 - [Successfully Deployed Website](screenshots/05-live-website.png)
 - [HTTP-to-HTTPS Redirection](screenshots/07-https-redirect.png)
@@ -190,3 +191,11 @@ The project provided practice with managed storage, CDN behavior, restricted ori
 - [AWS Zero Spend Budget](screenshots/10-zero-spend-budget.png)
 - [Completed CloudFront Invalidation](screenshots/11-cache-invalidation.png)
 
+## 13. References
+
+- [AWS: Restrict access to an S3 origin with OAC](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-restricting-access-to-s3.html)
+- [AWS: Default root object](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/DefaultRootObject.html)
+- [AWS: CloudFront invalidation paths](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/invalidation-specifying-objects.html)
+- [AWS: S3 Versioning](https://docs.aws.amazon.com/AmazonS3/latest/userguide/Versioning.html)
+- [AWS: Lifecycle configuration elements](https://docs.aws.amazon.com/AmazonS3/latest/userguide/intro-lifecycle-rules.html)
+- [AWS: Budget templates](https://docs.aws.amazon.com/cost-management/latest/userguide/budget-templates.html)
