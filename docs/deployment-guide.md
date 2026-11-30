@@ -180,17 +180,8 @@ The project provided practice with managed storage, CDN behavior, restricted ori
 - Optional custom domain and ACM certificate.
 - Additional monitoring and logging after reviewing cost implications.
 
-## 12. References
-
-- [AWS: Restrict access to an S3 origin with OAC](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-restricting-access-to-s3.html)
-- [AWS: Default root object](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/DefaultRootObject.html)
-- [AWS: CloudFront invalidation paths](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/invalidation-specifying-objects.html)
-- [AWS: S3 Versioning](https://docs.aws.amazon.com/AmazonS3/latest/userguide/Versioning.html)
-- [AWS: Lifecycle configuration elements](https://docs.aws.amazon.com/AmazonS3/latest/userguide/intro-lifecycle-rules.html)
-- [AWS: Budget templates](https://docs.aws.amazon.com/cost-management/latest/userguide/budget-templates.html)
-
   
-## 13. Security Acceptance Test Evidence
+## 12. Security Acceptance Test Evidence
 
 - [Successfully Deployed Website](screenshots/05-live-website.png)
 - [HTTP-to-HTTPS Redirection](screenshots/07-https-redirect.png)
