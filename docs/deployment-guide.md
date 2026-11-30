@@ -188,3 +188,14 @@ The project provided practice with managed storage, CDN behavior, restricted ori
 - [AWS: S3 Versioning](https://docs.aws.amazon.com/AmazonS3/latest/userguide/Versioning.html)
 - [AWS: Lifecycle configuration elements](https://docs.aws.amazon.com/AmazonS3/latest/userguide/intro-lifecycle-rules.html)
 - [AWS: Budget templates](https://docs.aws.amazon.com/cost-management/latest/userguide/budget-templates.html)
+
+  
+## 13. Security Acceptance Test Evidence
+
+- [Successfully Deployed Website](screenshots/05-live-website.png)
+- [HTTP-to-HTTPS Redirection](screenshots/07-https-redirect.png)
+- [Direct S3 Access Denied](screenshots/08-s3-access-denied.png)
+- [S3 Bucket Versioning](screenshots/09-s3-versioning.png)
+- [AWS Zero Spend Budget](screenshots/10-zero-spend-budget.png)
+- [Completed CloudFront Invalidation](screenshots/11-cache-invalidation.png)
+
