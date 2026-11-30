@@ -28,7 +28,7 @@ A visitor requests the website through CloudFront. On a cache hit, CloudFront se
 | Component | Setting |
 | --- | --- |
 | S3 bucket | `rmv-restart-b33-myportfolio` |
-| Bucket region | Confirm in S3 bucket list before publishing (CloudFront origin screenshot shows `ap-southeast-2`, while the initial project notes stated `ap-southeast-1`) |
+| Bucket region | Asia Pacific (Sydney) — `ap-southeast-2` |
 | Block Public Access | On |
 | Bucket Versioning | Enabled (author-confirmed) |
 | S3 origin | Regular S3 REST endpoint, not the static website endpoint |
