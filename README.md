@@ -30,17 +30,17 @@ I developed this project as part of my transition from Building Management Syste
 - Manage website updates through CloudFront cache invalidation.
 - Monitor AWS spending using AWS Budgets.
 
+
 ## Architecture
 
-```mermaid
-flowchart TD
-    A[Website Visitors] -->|HTTPS| B[Amazon CloudFront]
-    B -->|Authenticated Origin Requests| C[Private Amazon S3 Bucket]
-    C --> D[index.html]
-    C --> E[style.css]
-    C --- F[S3 Bucket Versioning]
-    G[AWS Budgets] -->|Cost Notifications| H[Email Alerts]
-```
+![AWS Architecture](docs/architecture.png)
+
+## Project Documentation
+
+- [Deployment and Operations Guide](docs/deployment-guide.md)
+- [Architecture Diagram](docs/architecture.png)
+- [Deployment Screenshots](docs/screenshots/README.md)
+
 
 ### Architecture Workflow
 
