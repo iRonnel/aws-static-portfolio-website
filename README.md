@@ -177,10 +177,29 @@ AWS usage charges may still apply depending on account eligibility, storage, req
 ## Repository Structure
 
 ```text
+
 aws-static-portfolio-website/
+├── docs/
+│   ├── architecture.png
+│   ├── architecture.svg
+│   ├── deployment-guide.md
+│   └── screenshots/
+│       ├── 01-s3-permissions.png
+│       ├── 02-cloudfront-settings.png
+│       ├── 03-origin-access-control.png
+│       ├── 04-cache-behavior.png
+│       ├── 05-live-website.png
+│       ├── 06-s3-objects.png
+│       ├── 07-https-redirect.png
+│       ├── 08-s3-access-denied.png
+│       ├── 09-s3-versioning.png
+│       ├── 10-zero-spend-budget.png
+│       ├── 11-cache-invalidation.png
+│       └── README.md
 ├── index.html
 ├── style.css
 └── README.md
+
 ```
 
 ## Key Learnings
