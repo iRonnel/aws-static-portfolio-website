@@ -33,7 +33,7 @@ I developed this project as part of my transition from Building Management Syste
 
 ## Architecture
 
-![AWS Architecture](docs/architecture.png)
+![AWS Architecture - S3 in Asia Pacific (Sydney), ap-southeast-2](https://raw.githubusercontent.com/iRonnel/aws-static-portfolio-website/910b1bc54ec108b531cc96fd520fea10baafce4b/docs/architecture.png)
 
 The private S3 origin is located in **Asia Pacific (Sydney), `ap-southeast-2`**, as confirmed by the [S3 bucket properties and versioning screenshot](docs/screenshots/09-s3-versioning.png). CloudFront is a global service.
 
