@@ -236,5 +236,4 @@ Through this project, I gained practical experience in:
 AWS re/Start | PHMAN33  
 Transitioning from Building Management Systems engineering to cloud infrastructure engineering.
 
-- [LinkedIn](https://www.linkedin.com/in/ronnel-vasquez-ree-rme-b3500a182/)
-- [Portfolio Website](https://d258c3asuokc79.cloudfront.net)
+[Portfolio](https://d258c3asuokc79.cloudfront.net/) · [GitHub](https://github.com/iRonnel) · [LinkedIn](https://www.linkedin.com/in/ronnel-vasquez-ree-rme-b3500a182/)
