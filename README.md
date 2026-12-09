@@ -233,8 +233,8 @@ Through this project, I gained practical experience in:
 ## Author
 
 **Ronnel Vasquez, REE, RME**
-
-Electrical Engineer | Former Building Automation Engineer | AWS re/Start Learner | Aspiring Cloud Engineer
+AWS re/Start | PHMAN33  
+Transitioning from Building Management Systems engineering to cloud infrastructure engineering.
 
 - [LinkedIn](https://www.linkedin.com/in/ronnel-vasquez-ree-rme-b3500a182/)
 - [Portfolio Website](https://d258c3asuokc79.cloudfront.net)
