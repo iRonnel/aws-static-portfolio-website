@@ -232,7 +232,7 @@ Through this project, I gained practical experience in:
 
 ## Author
 
-**Ronnel Vasquez, REE, RME**
+**Ronnel Vasquez, REE, RME**  
 AWS re/Start | PHMAN33  
 Transitioning from Building Management Systems engineering to cloud infrastructure engineering.
 
