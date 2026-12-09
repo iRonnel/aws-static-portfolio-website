@@ -941,3 +941,35 @@ a:focus-visible {
     }
 }
 
+/* =========================================
+   16. COMPLETED PROJECT LINKS
+========================================= */
+
+.project-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 20px;
+    margin-top: 24px;
+}
+
+.project-links a {
+    display: inline-block;
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 600;
+    text-underline-offset: 4px;
+    transition: color 250ms ease;
+}
+
+.project-links a:hover {
+    color: var(--heading);
+    text-decoration: underline;
+}
+
+.project-note {
+    display: block;
+    margin-top: 12px;
+    color: var(--text);
+    font-size: 10px;
+}
